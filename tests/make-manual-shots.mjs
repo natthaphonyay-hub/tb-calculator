@@ -31,6 +31,7 @@ async function fresh() {
   await send('Page.navigate', { url });
   for (let i = 0; i < 50; i++) { if (await ev('document.readyState') === 'complete') break; await sleep(100); }
   await ev('document.fonts.ready.then(() => 1)');
+  await ev("(document.getElementById('ck-loader')?.remove(), 1)"); // หน้ารอโหลดไก่ (เพิ่ม 2026-11-23) ไม่ให้ติดในรูปคู่มือ
   await ev(`window.__set = (sel, v) => { const el = document.querySelector(sel); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; 1`);
 }
 // ถ่ายเฉพาะกรอบที่ครอบองค์ประกอบทุกตัวใน selectors (ใส่ขอบเผื่อ 8 px) รูปจะได้ไม่ยาวเกินหน้า A4 ของคู่มือ

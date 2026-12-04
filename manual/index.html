@@ -7,7 +7,7 @@
 <meta name="author" content="DoseLogic">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   /* คู่มือ TB Calculator ธีมฉลากยา DoseLogic สี TB #7a4a2a พิมพ์ A4 หน้าละ 1 section (สร้าง PDF ด้วย tests/make-manual-pdf.mjs) */
   @page { size: A4; margin: 12mm 13mm; }
@@ -55,6 +55,23 @@
     .row img { max-width: 360px; }
   }
   @media print { .back, .screen-only { display: none; } }
+
+  /* ===== ธีมเดิม (แนวเดียวกับคู่มือ ATB และ Drip) พี่สั่งกลับธีมเดิมทุกเครื่องมือ 2026-12-04 ===== */
+  :root { --ink: #0f172a; --ink-2: #475569; --rule: #cbd5e1; --line: #e2e8f0; --paper: #e2e8f0; --head: #7a4a2a; --head-line: #e7d5c6; }
+  body { font-family: 'IBM Plex Sans Thai', sans-serif; }
+  h1 { color: var(--head); font-weight: 700; }
+  h2 { color: var(--head); font-weight: 700; border-bottom: 2px solid var(--head-line); }
+  h3 { font-weight: 700; }
+  .band { background: linear-gradient(135deg, #7a4a2a 0%, #5c3820 100%); border: 0; border-radius: 2mm; }
+  .row img, .grid2 img, img.inline { border-color: var(--rule); border-radius: 3mm; }
+  .feature { border: 1px solid var(--head-line); background: var(--soft-bg, #faf6f2); border-radius: 3mm; }
+  td, th { border: 1px solid var(--rule); }
+  th { background: #faf6f2; color: var(--ink); }
+  .warn, .trial-big { border-radius: 3mm; }
+  .stamp { font-family: 'IBM Plex Sans Thai', sans-serif; font-weight: 700; border-radius: 99px; }
+  @media screen {
+    .back { border: 0; border-radius: 99px; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+  }
 </style>
 </head>
 <body>
